@@ -1,0 +1,11 @@
+/private/
+__pycache__/
+.env*
+*.ged
+!lab/orchard.ged
+*.gramps
+*.gpkg
+*.gdz
+*.sqlite*
+*.zip
+/media/

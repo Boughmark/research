@@ -1,0 +1,14 @@
+# Boughmark
+
+A family archive you can run at home. Follow a face from a photograph to a person, a branch of the tree and the document behind a date. Take the whole collection with you when you leave.
+
+**Research, 20 December 2026.** Working name. No installable release. All experiments use invented people. The proposed product runs offline after installation, with no desktop software, cloud account or GPU required.
+
+1. [Name and project ownership](docs/research/name.md)
+2. [What already exists and what to build](docs/research/decision.md)
+3. [Reproduce the first migration experiment](docs/research/trial.md)
+4. [Design, security and deployment](docs/research/design.md)
+
+## Contributing
+
+Start with a small synthetic interoperability case. Include upstream version, architecture, expected behavior, observed result and a repeatable command. Never attach real trees, photos, DNA, logs or credentials. Send security findings privately to the affected project's maintainers. Wait for a license decision before contributing code for redistribution.
