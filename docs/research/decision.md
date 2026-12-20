@@ -1,5 +1,7 @@
 # Build decision
 
+Phase 1 background. See the [Phase 2 results](comparison.md) and [current architecture decision](architecture.md).
+
 First test a migration inspector against **LineageBox** and **Gramps Web**. A family should know which facts, pictures and permissions will survive before accepting an import. Build a reusable tool if existing products meet the other requirements. Offer improvements upstream before taking on a permanent fork.
 
 ## Evidence from upstream documentation and source

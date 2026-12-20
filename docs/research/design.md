@@ -1,5 +1,7 @@
 # A photograph as the way into the tree
 
+Phase 1 background. See the [Phase 2 results](comparison.md) and [current architecture decision](architecture.md).
+
 **Proposed interaction.** A relative opens a year-grouped gallery and selects a wedding photograph. Selecting a face opens a side panel with the full name, relationship to the viewer and a short timeline. “Show in tree” centers that person and preserves the selected photograph. Selecting the wedding date reveals the register page and two competing readings of the year. Back returns to the same scroll position. A relative can suggest a correction without changing the source.
 
 Use warm paper backgrounds, ink text, deep pine selection, generous photo margins and a serif display face for names. Keep dates and controls in a readable sans serif. Avoid color-only relationship cues. Provide keyboard navigation, visible focus, reduced motion and a linear relationship list alongside the zoomable tree. On mobile, replace the side panel with a full-width sheet. Test at 360 px and desktop widths with long names and missing portraits.

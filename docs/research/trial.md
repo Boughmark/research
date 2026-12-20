@@ -1,5 +1,7 @@
 # The missing portrait
 
+Phase 1 background. See the [Phase 2 results](comparison.md) and [current architecture decision](architecture.md).
+
 On 20 December 2026 both synthetic cases passed on Linux x86_64 using Gramps Desktop 6.0.8 from Flatpak, Bash and Python 3. Run from the repository root with that Flatpak installed.
 
 ```sh

@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Boughmark · Orchard family</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8f8f3;
+      color: #193e34;
+      font:
+        15px Arial,
+        sans-serif;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+    }
+    button:hover {
+      color: #986430;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #bd8247;
+      outline-offset: 3px;
+    }
+    header,
+    .row,
+    nav,
+    .person,
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    header,
+    .row {
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid #dfe4da;
+      padding: 0 5%;
+      height: 78px;
+      background: #fffefa;
+    }
+    .logo {
+      font: 600 26px Georgia;
+      letter-spacing: -1px;
+      gap: 9px;
+    }
+    svg {
+      width: 34px;
+      height: 40px;
+    }
+    nav {
+      gap: 32px;
+    }
+    nav button {
+      line-height: 74px;
+      border-bottom: 3px solid transparent;
+      font-size: 14px;
+    }
+    nav .on {
+      border-color: #265844;
+      font-weight: bold;
+    }
+    main {
+      max-width: 1380px;
+      padding: 0 5%;
+      margin: 42px auto;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2,
+    h3 {
+      font:
+        normal 54px/1.1 Georgia,
+        serif;
+      letter-spacing: -1.6px;
+    }
+    h2 {
+      font-size: 30px;
+      letter-spacing: -0.7px;
+    }
+    h3 {
+      font-size: 22px;
+      letter-spacing: -0.4px;
+    }
+    small,
+    .tag {
+      font: bold 11px/1.5 Arial;
+      letter-spacing: 1.9px;
+      text-transform: uppercase;
+      color: #807053;
+    }
+    .tag {
+      display: block;
+      margin-bottom: 10px;
+    }
+    p {
+      line-height: 1.6;
+      color: #596b62;
+      margin: 10px 0;
+    }
+    .action,
+    .pill {
+      display: inline-block;
+      background: #174938;
+      color: white;
+      border-radius: 28px;
+      padding: 13px 20px;
+      font-size: 14px;
+    }
+    .action:hover {
+      background: #28624e;
+      color: white;
+    }
+    .pill {
+      color: #20493e;
+      background: #f8f8ef;
+    }
+    .hero,
+    .tiles,
+    .pair {
+      display: grid;
+      grid-template-columns: 1.9fr 1fr;
+      gap: 26px;
+      margin: 29px 0 42px;
+    }
+    .photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      display: block;
+      width: 100%;
+      isolation: isolate;
+      background: #dadacf;
+    }
+    .photo:before,
+    .face {
+      background-image: url(album.png);
+      background-size: 202% 202%;
+      background-position: var(--x, 0%) var(--y, 0%);
+    }
+    .photo:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      transition: scale 0.45s;
+    }
+    .photo:hover:before {
+      scale: 1.025;
+    }
+    .hero .photo {
+      min-height: 390px;
+      color: white;
+      display: flex;
+      align-items: end;
+      padding: 32px;
+    }
+    .hero .photo:before {
+      background-size: 201% auto;
+      background-position: 0 21%;
+    }
+    .hero .photo:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(transparent 36%, #140d08cf);
+    }
+    .hero h2 {
+      font-size: 38px;
+      margin: 7px 0;
+    }
+    .hero small {
+      color: #f5e1be;
+    }
+    .circle {
+      margin-left: auto;
+      background: #ffffff25;
+      border: 1px solid #ffffff99;
+      padding: 11px 15px;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+    .panel {
+      padding: 27px;
+      background: #edf0e7;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .person {
+      width: 100%;
+      border-bottom: 1px solid #193e3422;
+      padding: 14px 0;
+      gap: 13px;
+    }
+    .person span:last-child {
+      margin-left: auto;
+    }
+    .face {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      flex: none;
+      background-size: 730%;
+      background-position: 15% 20%;
+    }
+    .f1 {
+      background-position: 26% 16%;
+    }
+    .f2 {
+      background-position: 28% 70%;
+    }
+    .person b {
+      display: block;
+      font: 19px Georgia;
+      margin-bottom: 5px;
+    }
+    .muted {
+      color: #5d6e65;
+      font-size: 13px;
+    }
+    .link {
+      font-weight: bold;
+      font-size: 14px;
+      padding: 8px 0;
+    }
+    .tiles {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 20px;
+    }
+    .tiles .photo {
+      aspect-ratio: 1.55;
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+    .tile {
+      width: 100%;
+    }
+    .tile h3 {
+      margin-top: 5px;
+    }
+    .p1 {
+      --x: 100%;
+    }
+    .p2 {
+      --y: 100%;
+    }
+    .p3 {
+      --x: 100%;
+      --y: 100%;
+    }
+    .tiles .photo:before {
+      background-size: 201% auto;
+      background-position: var(--x, 0%) 88%;
+    }
+    .tiles .p2:before {
+      background-position: 0 75%;
+    }
+    .tiles .p1:before {
+      background-position: 100% 14%;
+    }
+    .tiles .p0:before {
+      background-position: 0 20%;
+    }
+    dialog {
+      border: none;
+      border-radius: 20px;
+      width: min(510px, 94%);
+      background: #fffef9;
+      color: inherit;
+      padding: 26px;
+      max-height: 92dvh;
+    }
+    dialog::backdrop {
+      background: #0e231dc2;
+    }
+    dialog .photo {
+      aspect-ratio: 1;
+      margin: 16px 0;
+    }
+    dialog h2 {
+      margin: 14px 0;
+    }
+    input {
+      width: 100%;
+      border: 1px solid #acb6aa;
+      border-radius: 12px;
+      padding: 15px;
+      background: white;
+      margin: 20px 0;
+    }
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+    .tree {
+      text-align: center;
+      margin: 30px auto;
+      max-width: 760px;
+    }
+    .tree .person {
+      background: white;
+      border: 1px solid #d3dbcd;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .tree > .person {
+      width: 49%;
+      margin: auto;
+    }
+    .tree .pair {
+      margin: 0;
+      gap: 30px;
+      position: relative;
+    }
+    .pair:before {
+      content: "";
+      position: absolute;
+      left: calc(50% - 15px);
+      width: 30px;
+      top: 50%;
+      border-top: 1px solid #688372;
+    }
+    .stem {
+      width: 1px;
+      height: 64px;
+      background: #688372;
+      margin: -46px auto 0;
+      position: relative;
+    }
+    .note {
+      border-top: 1px solid #ced8c9;
+      padding: 20px 0;
+      margin-top: 16px;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid #dde1d6;
+      font-size: 12px;
+      color: #67736b;
+    }
+    @media (max-width: 850px) {
+      header {
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 13px;
+        gap: 8px;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      nav button {
+        line-height: 46px;
+      }
+      .hero,
+      .tiles {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 39px;
+      }
+      .hero .photo {
+        min-height: 320px;
+        padding: 20px;
+      }
+      .hero h2 {
+        font-size: 30px;
+      }
+      .hero .photo:before {
+        background-size: 201% auto;
+        background-position: 0 6%;
+      }
+      .hero {
+        gap: 16px;
+      }
+      .heading {
+        flex-wrap: wrap;
+      }
+      main {
+        margin: 26px auto;
+      }
+      .tree .person {
+        display: grid;
+        padding: 10px;
+      }
+      .tree .person span:last-child {
+        display: none;
+      }
+      .stem {
+        margin-top: -55px;
+        height: 80px;
+      }
+      .pair {
+        align-items: center;
+      }
+      .hero .photo {
+        min-height: min(85vw, 380px);
+      }
+      .logo {
+        font-size: 23px;
+      }
+      .panel {
+        padding: 20px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+  <header>
+    <button class="logo" onclick="go(0)">
+      <svg viewBox="0 0 36 42" fill="#225744" aria-hidden="true">
+        <path
+          d="M17 40V23Q2 22 2 8q14 1 15 15V12Q16 3 25 1q2 9-6 13v13q2-14 16-14-1 14-16 16v11z"
+        />
+        <path d="M15 35Q3 36 1 24q12 0 14 11" /></svg
+      >Boughmark
+    </button>
+    <nav></nav>
+    <button class="link" onclick="search()">⌕ &nbsp; Search</button>
+  </header>
+  <main></main>
+  <dialog>
+    <div class="row">
+      <small>Orchard archive</small
+      ><button
+        aria-label="Close"
+        onclick="modal.close()"
+        style="font-size: 26px"
+      >
+        ×
+      </button>
+    </div>
+    <article></article>
+  </dialog>
+  <script>
+    const $ = (q) => document.querySelector(q),
+      modal = $("dialog"),
+      names = ["Zoë Orchard", "Arthur Vale", "Eli Orchard"],
+      years = ["c. 1902 – 1986", "1899 – 1974", "1929 – 2010"],
+      titles = [
+        "A wedding in the orchard",
+        "The cottage at Example Bay",
+        "Zoë and Eli on the porch",
+        "Picnic by the lake",
+      ],
+      dates = ["June 1926", "Summer 1962", "Spring 1933", "August 1954"],
+      who = [[0, 1], [], [0, 2], [2]],
+      pages = ["Home", "Family tree", "Photos", "Review"];
+    function person(i) {
+      return (
+        '<button class="person" onclick="profile(' +
+        i +
+        ')"><span class="face f' +
+        i +
+        '"></span><span><b>' +
+        names[i] +
+        '</b><span class="muted">' +
+        years[i] +
+        "</span></span><span>›</span></button>"
+      );
+    }
+    function tile(i) {
+      return (
+        '<button class="tile" onclick="photo(' +
+        i +
+        ')"><span class="photo p' +
+        i +
+        '"></span><small>' +
+        dates[i] +
+        "</small><h3>" +
+        titles[i] +
+        "</h3></button>"
+      );
+    }
+    function tiles(ids) {
+      return '<div class="tiles">' + ids.map(tile).join("") + "</div>";
+    }
+    function show(html) {
+      $("article").innerHTML = html;
+      if (!modal.open) modal.showModal();
+      modal.scrollTop = 0;
+    }
+    function photo(i) {
+      show(
+        '<div class="photo p' +
+          i +
+          '"></div><small>' +
+          dates[i] +
+          "</small><h2>" +
+          titles[i] +
+          "</h2>" +
+          who[i].map(person).join("") +
+          (i === 1
+            ? "<p>The summer cottage, photographed from the meadow.</p>"
+            : "") +
+          '<button class="link" onclick="go(2)">All photographs →</button>',
+      );
+    }
+    function profile(i) {
+      show(
+        person(i) +
+          "<p>" +
+          [
+            "Mother of Eli · Partner of Arthur",
+            "Partner of Zoë · Father of Eli",
+            "Son of Zoë and Arthur",
+          ][i] +
+          '</p><button class="action" onclick="go(1)">Show in tree →</button>' +
+          (i === 0
+            ? '<div class="note"><h3>Born around 1902</h3><p>Example Bay</p><details><summary>View evidence</summary><p>Imaginary parish register · Folio 17. The entry gives an approximate year. No day or month is known.</p></details></div>'
+            : "") +
+          tiles(who.flatMap((list, n) => (list.includes(i) ? [n] : []))),
+      );
+    }
+    function search() {
+      show(
+        '<input type="search" aria-label="Search archive" placeholder="Search people and photographs"><section></section>',
+      );
+      const input = $("input");
+      input.oninput = () => {
+        let matches = (s) =>
+          s.toLowerCase().includes(input.value.toLowerCase());
+        $("section").innerHTML =
+          names.map((n, i) => (matches(n) ? person(i) : "")).join("") +
+            titles
+              .map((n, i) =>
+                matches(n + " " + dates[i])
+                  ? '<p><button onclick="photo(' +
+                    i +
+                    ')">' +
+                    n +
+                    "</button></p>"
+                  : "",
+              )
+              .join("") || "No matches";
+      };
+      input.oninput();
+      input.focus();
+    }
+    function go(i) {
+      modal.close();
+      $("nav").innerHTML = pages
+        .map(
+          (p, j) =>
+            '<button class="' +
+            (j === i ? "on" : "") +
+            '" onclick="go(' +
+            j +
+            ')">' +
+            p +
+            "</button>",
+        )
+        .join("");
+      $("main").innerHTML =
+        '<div class="row heading"><div><span class="tag">' +
+        [
+          "Family archive",
+          "Two generations",
+          "Family collection",
+          "GEDCOM 5.5.1 · Preview",
+        ][i] +
+        "</span><h1>" +
+        ["The Orchard family", "Family tree", "Photographs", "Review import"][
+          i
+        ] +
+        "</h1></div>" +
+        (i === 0
+          ? '<button class="action" onclick="go(3)">↑ &nbsp; Review import</button>'
+          : "") +
+        "</div>" +
+        [
+          '<div class="hero"><button class="photo" onclick="photo(0)"><span><small>June 1926 &nbsp; / &nbsp; Example Bay</small><h2>A wedding in the orchard</h2>Zoë Orchard & Arthur Vale</span><span class="circle">↗</span></button><div class="panel"><h2>People</h2>' +
+            [0, 1, 2].map(person).join("") +
+            '<button class="link" onclick="go(1)">Explore family tree →</button></div></div><div class="row"><h2>Through the years</h2><button class="link" onclick="go(2)">All photos →</button></div>' +
+            tiles([2, 3, 1]),
+          '<div class="tree"><div class="pair">' +
+            person(0) +
+            person(1) +
+            '</div><div class="stem"></div>' +
+            person(2) +
+            "</div><p>Zoë and Arthur are Eli’s parents. Select a person to see their photographs.</p>",
+          tiles([1, 3, 2, 0]),
+          '<p>orchard.ged · 2 people · 1 family · 1 source</p><div class="panel"><h3>Portrait found · crop needs review</h3><p>The photograph is available. The crop survives only as text in the Gramps export. Keep the original and the source instructions together.</p><details><summary>See original fields</summary><p>_PHOTO_RIN TEST42<br>_CUTOUT Y<br>_POSITION 10 20 30 40</p></details><div class="note"><h3>Two possible duplicates</h3><p>Zoë Orchard and Eli Orchard already appear in this archive. Review each match before adding people.</p><button class="action" onclick="review()">Compare records →</button></div></div>',
+        ][i] +
+        "<footer>Boughmark &nbsp; / &nbsp; Interactive concept · Fictional family and generated photos · No changes are saved</footer>";
+      scrollTo(0, 0);
+    }
+    function review() {
+      show(
+        "<h2>Compare records</h2>" +
+          [0, 2]
+            .map(
+              (i) =>
+                '<div class="note"><h3>' +
+                names[i] +
+                "</h3><p>" +
+                (i
+                  ? "Same name and parent. Birth year missing in file."
+                  : "Same name, approximate year and place.") +
+                '</p><label><input style="width:auto;margin:0" type="checkbox"> Link to existing person</label></div>',
+            )
+            .join("") +
+          '<button class="action" onclick="preview()">Preview decision</button>',
+      );
+    }
+    function preview() {
+      const count = document.querySelectorAll("input:checked").length;
+      show(
+        "<h2>" +
+          count +
+          " linked · " +
+          (2 - count) +
+          ' held for review</h2><p>No new people created. The original crop remains available for review. This simulation has not changed your archive.</p><button class="link" onclick="review()">Start over</button>',
+      );
+    }
+    go(0);
+  </script>
+</html>
