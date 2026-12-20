@@ -2,10 +2,18 @@
 __pycache__/
 .env*
 *.ged
-!lab/orchard.ged
 *.gramps
 *.gpkg
 *.gdz
 *.sqlite*
 *.zip
 /media/
+
+# Keep real archives, local configuration and recovery material out of Git.
+*.gedcom
+*.db*
+*.tgz
+*.pem
+*.key
+.DS_Store
+!lab/orchard.ged

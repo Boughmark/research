@@ -2,7 +2,9 @@
 
 A family archive you can run at home. Follow a face from a photograph to a person, a branch of the tree and the document behind a date. Take the whole collection with you when you leave.
 
-**Research, 20 December 2026.** Working name. No installable release. All experiments use invented people. The proposed product runs offline after installation, with no desktop software, cloud account or GPU required.
+**Research archive** · [Application](https://github.com/Boughmark/boughmark) · [Field guide](https://github.com/Boughmark/docs) · [AGPL-3.0-only](LICENSE)
+
+These early studies describe proposals and experiments. See the application for current capabilities. All experiments use invented people. The proposed product runs offline after installation, with no desktop software, cloud account or GPU required.
 
 ## Phase 2
 
@@ -23,4 +25,4 @@ Open [the interactive prototype](prototype/index.html) locally with its adjacent
 
 ## Contributing
 
-Start with a small synthetic interoperability case. Include upstream version, architecture, expected behavior, observed result and a repeatable command. Never attach real trees, photos, DNA, logs or credentials. Send security findings privately to the affected project's maintainers. Wait for a license decision before contributing code for redistribution.
+Start with a small synthetic interoperability case. Include upstream version, architecture, expected behavior, observed result and a repeatable command. Never attach real trees, photos, DNA, logs or credentials. Send security findings privately to the affected project's maintainers. See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).
